@@ -131,7 +131,7 @@ class Farm:
         if len(self.plants) + q > self.field_capacity:
             raise ValueError("Не хватает полей")
         self.seeds[kind] -= q
-        self.plants.extend((Plant(kind) for _ in range(q)))
+        self.plants.extend(Plant(kind) for _ in range(q))
         self.actions += 1
 
     def water(self):
@@ -165,7 +165,7 @@ class Farm:
 
     def collect(self):
         self._day()
-        if not any((a.products for a in self.animals)):
+        if not any(a.products for a in self.animals):
             raise ValueError("Продуктов пока нет")
         for a in self.animals:
             self.inventory[ANIMALS[a.kind]["product"]] += a.products
@@ -180,7 +180,7 @@ class Farm:
         price = (
             CROPS[kind]["sale"]
             if kind in CROPS
-            else next((v["sale"] for v in ANIMALS.values() if v["product"] == kind))
+            else next(v["sale"] for v in ANIMALS.values() if v["product"] == kind)
         )
         self.inventory[kind] -= q
         self.balance += price * q
@@ -216,7 +216,7 @@ class Farm:
             "животные": f"{len(self.animals)}/{self.animal_capacity}",
             "семена": self.seeds.copy(),
             "товары": self.inventory.copy(),
-            "готовых растений": sum((p.ready for p in self.plants)),
+            "готовых растений": sum(p.ready for p in self.plants),
             "цель достигнута": self.won,
         }
 
@@ -233,7 +233,8 @@ def main():
             print("Поздравляем! Цель достигнута.")
             break
         print(
-            "1 семена, 2 животное, 3 посадить, 4 полить, 5 кормить, 6 урожай, 7 продукты, 8 продать, 9 улучшить, 10 сон, 0 выход"
+            "1 семена, 2 животное, 3 посадить, 4 полить, 5 кормить, 6 урожай, 7"
+            " продукты, 8 продать, 9 улучшить, 10 сон, 0 выход"
         )
         try:
             choice = input("Действие: ").strip()

@@ -1,4 +1,4 @@
-"""Восемь учебных задач ООП. Денис Долгих, ДЭ-17-24."""
+"""Восемь учебных задач ООП."""
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, asdict
@@ -89,7 +89,7 @@ class QuadraticEquation:
             return ()
         d = cmath.sqrt(b * b - 4 * a * c)
         roots = ((-b + d) / (2 * a), (-b - d) / (2 * a))
-        return tuple((v.real if abs(v.imag) < 1e-12 else v for v in roots))
+        return tuple(v.real if abs(v.imag) < 1e-12 else v for v in roots)
 
 
 @dataclass(frozen=True)
@@ -130,7 +130,7 @@ class Vector3:
 
     @property
     def coordinates(self):
-        return tuple((b - a for a, b in zip(self.start, self.end)))
+        return tuple(b - a for a, b in zip(self.start, self.end))
 
     @classmethod
     def from_coordinates(cls, coordinates):
@@ -138,16 +138,16 @@ class Vector3:
 
     def __add__(self, other):
         return self.from_coordinates(
-            (a + b for a, b in zip(self.coordinates, other.coordinates))
+            a + b for a, b in zip(self.coordinates, other.coordinates)
         )
 
     def __sub__(self, other):
         return self.from_coordinates(
-            (a - b for a, b in zip(self.coordinates, other.coordinates))
+            a - b for a, b in zip(self.coordinates, other.coordinates)
         )
 
     def dot(self, other):
-        return sum((a * b for a, b in zip(self.coordinates, other.coordinates)))
+        return sum(a * b for a, b in zip(self.coordinates, other.coordinates))
 
     def length(self):
         return math.sqrt(self.dot(self))
@@ -166,9 +166,9 @@ class PasswordManager:
         return (
             isinstance(password, str)
             and len(password) >= 10
-            and any((c in string.ascii_lowercase for c in password))
-            and any((c in string.ascii_uppercase for c in password))
-            and any((c in string.digits for c in password))
+            and any(c in string.ascii_lowercase for c in password)
+            and any(c in string.ascii_uppercase for c in password)
+            and any(c in string.digits for c in password)
         )
 
     @staticmethod
@@ -290,7 +290,7 @@ class ProductGroup:
         return sum((p.price * q for p, q in self.items), Decimal(0))
 
     def weight(self):
-        return sum((p.weight_kg * q for p, q in self.items))
+        return sum(p.weight_kg * q for p, q in self.items)
 
 
 @dataclass
